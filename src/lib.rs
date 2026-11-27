@@ -167,6 +167,16 @@ impl FirewallPolicy {
     pub fn rules(&self) -> &[FirewallRule] {
         &self.rules
     }
+
+    /// Return the number of tracked stateful flows.
+    pub fn active_flow_count(&self) -> usize {
+        self.active_flows.len()
+    }
+
+    /// Flush all tracked stateful flows.
+    pub fn clear_flows(&mut self) {
+        self.active_flows.clear();
+    }
 }
 
 #[cfg(test)]
@@ -253,5 +263,45 @@ mod tests {
         // Assert
         assert!(matches!(bad_port, Err(FirewallError::InvalidPort(Protocol::Tcp))));
         assert!(matches!(dup, Err(FirewallError::DuplicateRuleId(_))));
+    }
+
+    #[test]
+    fn test_remove_rule_and_missing_rule_error_aaa() {
+        // Arrange
+        let mut policy = FirewallPolicy::new();
+        let rule = FirewallRule::new("allow-dns", 10, Direction::Inbound, Protocol::Udp, Some(53), Action::Allow, false).unwrap();
+        policy.add_rule(rule).unwrap();
+        // Act
+        let removed = policy.remove_rule("allow-dns").unwrap();
+        let missing = policy.remove_rule("allow-dns");
+        // Assert
+        assert_eq!(removed.id, "allow-dns");
+        assert!(policy.rules().is_empty());
+        assert_eq!(missing, Err(FirewallError::RuleNotFound("allow-dns".into())));
+    }
+
+    #[test]
+    fn test_clear_flows_revokes_stateful_return_aaa() {
+        // Arrange
+        let mut policy = FirewallPolicy::new();
+        let out_pkt = Packet {
+            direction: Direction::Outbound,
+            protocol: Protocol::Tcp,
+            port: 443,
+            flow_key: "flow-1".into(),
+        };
+        let in_pkt = Packet {
+            direction: Direction::Inbound,
+            protocol: Protocol::Tcp,
+            port: 443,
+            flow_key: "flow-1".into(),
+        };
+        policy.evaluate(&out_pkt);
+        assert_eq!(policy.active_flow_count(), 1);
+        // Act
+        policy.clear_flows();
+        // Assert
+        assert_eq!(policy.active_flow_count(), 0);
+        assert_eq!(policy.evaluate(&in_pkt), Action::Drop);
     }
 }
