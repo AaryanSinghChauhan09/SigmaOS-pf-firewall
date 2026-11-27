@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-pf-firewall"
+version = "0.1.0"
+category = "security"
+description = "SigmaOS PF Firewall — declarative stateful packet filter and default-deny network policy engine"
