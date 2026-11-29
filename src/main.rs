@@ -2,7 +2,10 @@
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
-#[command(name = "sigma-pf", about = "SigmaOS PF Firewall — declarative stateful packet filter")]
+#[command(
+    name = "sigma-pf",
+    about = "SigmaOS PF Firewall — declarative stateful packet filter"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Commands,

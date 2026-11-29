@@ -146,7 +146,7 @@ impl FirewallPolicy {
         for rule in &self.rules {
             if rule.direction == pkt.direction
                 && rule.protocol == pkt.protocol
-                && rule.port.map_or(true, |p| p == pkt.port)
+                && rule.port.is_none_or(|p| p == pkt.port)
             {
                 if rule.action == Action::Allow && rule.stateful {
                     self.active_flows.insert(pkt.flow_key.clone());
@@ -234,8 +234,26 @@ mod tests {
     fn test_priority_ordering_and_explicit_allow_aaa() {
         // Arrange
         let mut policy = FirewallPolicy::new();
-        let drop_all = FirewallRule::new("drop-tcp", 100, Direction::Inbound, Protocol::Tcp, None, Action::Drop, false).unwrap();
-        let allow_ssh = FirewallRule::new("allow-ssh", 10, Direction::Inbound, Protocol::Tcp, Some(22), Action::Allow, true).unwrap();
+        let drop_all = FirewallRule::new(
+            "drop-tcp",
+            100,
+            Direction::Inbound,
+            Protocol::Tcp,
+            None,
+            Action::Drop,
+            false,
+        )
+        .unwrap();
+        let allow_ssh = FirewallRule::new(
+            "allow-ssh",
+            10,
+            Direction::Inbound,
+            Protocol::Tcp,
+            Some(22),
+            Action::Allow,
+            true,
+        )
+        .unwrap();
         policy.add_rule(drop_all).unwrap();
         policy.add_rule(allow_ssh).unwrap();
         let ssh_pkt = Packet {
@@ -255,13 +273,33 @@ mod tests {
     fn test_invalid_rule_and_duplicate_rejected_aaa() {
         // Arrange
         let mut policy = FirewallPolicy::new();
-        let bad_port = FirewallRule::new("bad", 1, Direction::Inbound, Protocol::Tcp, Some(0), Action::Allow, true);
-        let ok = FirewallRule::new("r1", 1, Direction::Inbound, Protocol::Udp, Some(53), Action::Allow, true).unwrap();
+        let bad_port = FirewallRule::new(
+            "bad",
+            1,
+            Direction::Inbound,
+            Protocol::Tcp,
+            Some(0),
+            Action::Allow,
+            true,
+        );
+        let ok = FirewallRule::new(
+            "r1",
+            1,
+            Direction::Inbound,
+            Protocol::Udp,
+            Some(53),
+            Action::Allow,
+            true,
+        )
+        .unwrap();
         policy.add_rule(ok.clone()).unwrap();
         // Act
         let dup = policy.add_rule(ok);
         // Assert
-        assert!(matches!(bad_port, Err(FirewallError::InvalidPort(Protocol::Tcp))));
+        assert!(matches!(
+            bad_port,
+            Err(FirewallError::InvalidPort(Protocol::Tcp))
+        ));
         assert!(matches!(dup, Err(FirewallError::DuplicateRuleId(_))));
     }
 
@@ -269,7 +307,16 @@ mod tests {
     fn test_remove_rule_and_missing_rule_error_aaa() {
         // Arrange
         let mut policy = FirewallPolicy::new();
-        let rule = FirewallRule::new("allow-dns", 10, Direction::Inbound, Protocol::Udp, Some(53), Action::Allow, false).unwrap();
+        let rule = FirewallRule::new(
+            "allow-dns",
+            10,
+            Direction::Inbound,
+            Protocol::Udp,
+            Some(53),
+            Action::Allow,
+            false,
+        )
+        .unwrap();
         policy.add_rule(rule).unwrap();
         // Act
         let removed = policy.remove_rule("allow-dns").unwrap();
@@ -277,7 +324,10 @@ mod tests {
         // Assert
         assert_eq!(removed.id, "allow-dns");
         assert!(policy.rules().is_empty());
-        assert_eq!(missing, Err(FirewallError::RuleNotFound("allow-dns".into())));
+        assert_eq!(
+            missing,
+            Err(FirewallError::RuleNotFound("allow-dns".into()))
+        );
     }
 
     #[test]
