@@ -54,7 +54,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -170,7 +172,10 @@ fn run(cli: Cli) -> Result<(), String> {
             let port_num = if port == "-" || port == "*" || port == "any" {
                 None
             } else {
-                Some(port.parse::<u16>().map_err(|_| format!("invalid port '{port}'"))?)
+                Some(
+                    port.parse::<u16>()
+                        .map_err(|_| format!("invalid port '{port}'"))?,
+                )
             };
             let rule = FirewallRule::new(
                 id.clone(),
