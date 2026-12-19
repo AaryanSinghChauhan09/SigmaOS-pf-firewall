@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pf-firewall-maintenance
-description: Maintain SigmaOS-pf-firewall (system): SigmaOS PF Firewall — declarative stateful packet filter and default-deny network policy engine
+description: "Maintain SigmaOS-pf-firewall (system): SigmaOS PF Firewall — declarative stateful packet filter and default-deny network policy engine"
 ---
 
 # SigmaOS-pf-firewall Maintenance & Parity Skill
