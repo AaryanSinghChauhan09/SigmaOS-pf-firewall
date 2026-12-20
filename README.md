@@ -22,10 +22,10 @@ sigma-pf --help
 
 Related SigmaOS **security** repositories:
 
-- [SigmaOS-jails](../SigmaOS-jails/README.md) — SigmaOS lightweight process, filesystem, and capability isolation
-- [SigmaOS-recovery-system](../SigmaOS-recovery-system/README.md) — SigmaOS snapshot & recovery manager
-- [SigmaOS-rollback](../SigmaOS-rollback/README.md) — SigmaOS atomic transaction rollback
-- [SigmaOS-port-forward](../SigmaOS-port-forward/README.md) — SigmaOS port forwarding manager
+- [SigmaOS-jails](https://github.com/AaryanSinghChauhan09/SigmaOS-jails) — SigmaOS lightweight process, filesystem, and capability isolation
+- [SigmaOS-recovery-system](https://github.com/AaryanSinghChauhan09/SigmaOS-recovery-system) — SigmaOS snapshot & recovery manager
+- [SigmaOS-rollback](https://github.com/AaryanSinghChauhan09/SigmaOS-rollback) — SigmaOS atomic transaction rollback
+- [SigmaOS-port-forward](https://github.com/AaryanSinghChauhan09/SigmaOS-port-forward) — SigmaOS port forwarding manager
 
 ## License
 GPL-3.0-or-later
