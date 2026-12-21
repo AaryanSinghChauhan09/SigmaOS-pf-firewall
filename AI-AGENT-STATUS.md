@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-pf-firewall
 - **Description:** SigmaOS PF Firewall — declarative stateful packet filter and default-deny network policy engine
-- **Implementation:** Rust crate — 2 source file(s), ~588 LOC
+- **Implementation:** Rust — 2 source file(s), ~588 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs(readme): fix broken relative See Also links to GitHub URLs (2026-12-20)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
