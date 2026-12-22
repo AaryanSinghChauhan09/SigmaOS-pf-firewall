@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "security"
 description = "SigmaOS PF Firewall — declarative stateful packet filter and default-deny network policy engine"
 
+[contract]
+provides = ["sigma-pf", "sigmaos-pf-firewall"]
+depends_on = []
+
 [maturity]
 status = "implemented"

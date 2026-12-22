@@ -6,7 +6,7 @@ SigmaOS PF Firewall — declarative stateful packet filter and default-deny netw
 
 SigmaOS-pf-firewall is a SigmaOS component. **Category:** security
 
-**Provides:** (none declared)
+**Provides:** `sigma-pf`, `sigmaos-pf-firewall`
 
 **Depends on:** (none)
 
