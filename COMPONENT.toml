@@ -9,4 +9,4 @@ provides = ["sigma-pf", "sigmaos-pf-firewall"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
