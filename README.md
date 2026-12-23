@@ -30,7 +30,7 @@ Related SigmaOS **security** repositories:
 - [SigmaOS-jails](https://github.com/AaryanSinghChauhan09/SigmaOS-jails) — SigmaOS lightweight process, filesystem, and capability isolation
 - [SigmaOS-recovery-system](https://github.com/AaryanSinghChauhan09/SigmaOS-recovery-system) — SigmaOS snapshot & recovery manager
 - [SigmaOS-rollback](https://github.com/AaryanSinghChauhan09/SigmaOS-rollback) — SigmaOS atomic transaction rollback
-- [SigmaOS-port-forward](https://github.com/AaryanSinghChauhan09/SigmaOS-port-forward) — SigmaOS port forwarding manager
+- [SigmaOS-port-forward](https://github.com/AaryanSinghChauhan09/SigmaOS-port-forward) — Network port-forwarding panel for SigmaOS shell — Quickshell app (Panel.qml/Service.qml) for managing forwarded ports
 
 ## License
 GPL-3.0-or-later
