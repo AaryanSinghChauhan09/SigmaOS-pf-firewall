@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-pf-firewall` code, tests, manifests, 
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | None declared |
+| **Provides** | "sigma-pf", "sigmaos-pf-firewall" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
