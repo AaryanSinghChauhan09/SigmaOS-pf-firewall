@@ -3,6 +3,7 @@ name = "SigmaOS-pf-firewall"
 version = "0.1.0"
 category = "security"
 description = "SigmaOS PF Firewall — declarative stateful packet filter and default-deny network policy engine"
+language = "rust"
 license = "GPL-3.0-or-later"
 
 [contract]
@@ -11,3 +12,4 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "GitHub Actions CI workflow present (.github/workflows)"
